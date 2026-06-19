@@ -4,7 +4,7 @@ from enum import IntEnum
 from uuid import UUID, uuid4
 
 from domain.entities.account import User
-from domain.entities.common import CommonFields
+from domain.entities.common import Model
 
 
 class StatusEnum(IntEnum):
@@ -21,7 +21,7 @@ class StepStatusEnum(IntEnum):
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
-class Step(CommonFields):
+class Step(Model):
     id: int
     name: str
     effect: str
@@ -29,7 +29,7 @@ class Step(CommonFields):
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
-class Task(CommonFields):
+class Task(Model):
     name: str
     status: StatusEnum
     description: str | None = None
@@ -38,7 +38,7 @@ class Task(CommonFields):
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
-class Plan(CommonFields):
+class Plan(Model):
     uuid: UUID
     name: str
     description: str
@@ -47,7 +47,7 @@ class Plan(CommonFields):
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
-class SchedulePlan(CommonFields):
+class SchedulePlan(Model):
     plan: Plan
     scheduled_at: datetime | None = None
     active: bool = True

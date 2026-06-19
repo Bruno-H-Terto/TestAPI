@@ -1,5 +1,5 @@
 from domain.entities.account import Account, Organization, Role, Session, User
-from domain.entities.common import CommonFields
+from domain.entities.common import Model
 from domain.entities.task import (
     Plan,
     SchedulePlan,
@@ -11,7 +11,7 @@ from domain.entities.task import (
 
 __all__ = [
     "Account",
-    "CommonFields",
+    "Model",
     "Organization",
     "Plan",
     "Role",

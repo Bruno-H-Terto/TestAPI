@@ -1,0 +1,30 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: .venv/bin/ruff check .
+        language: system
+        pass_filenames: false
+        types_or: [python, pyi]
+
+      - id: black
+        name: black
+        entry: .venv/bin/black --check --diff --workers 1 .
+        language: system
+        pass_filenames: false
+        types_or: [python, pyi]
+
+      - id: pyright
+        name: pyright
+        entry: .venv/bin/pyright
+        language: system
+        pass_filenames: false
+        types_or: [python, pyi]
+
+      - id: pytest
+        name: pytest
+        entry: .venv/bin/python -m pytest -q
+        language: system
+        pass_filenames: false
+        always_run: true
