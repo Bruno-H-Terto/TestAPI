@@ -28,6 +28,7 @@ env = [
     "APP_ENV=test",
     "VERSION=0.1.0-test",
     "REDIS_URL=redis://localhost:6379/15",
+    "SQLITE_PATH=:memory:",
 ]
 
 [tool.coverage.run]
@@ -61,7 +62,16 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 ignore = []
 
 [tool.pyright]
-include = ["adapters", "app", "config", "domain", "infra", "tests", "main.py"]
+include = [
+    "adapters",
+    "alembic",
+    "app",
+    "config",
+    "domain",
+    "infra",
+    "tests",
+    "main.py",
+]
 exclude = [
     "**/__pycache__",
     ".git",

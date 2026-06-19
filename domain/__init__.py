@@ -1,7 +1,15 @@
 from domain.entities.account import Account, Organization, Role, Session, User
 from domain.entities.common import Model
 from domain.entities.task import (
+    ApiCall,
+    AssertionOperator,
+    AssertionTarget,
+    HttpMethod,
+    HttpProtocol,
     Plan,
+    PlanExecutionMode,
+    ResponseAssertion,
+    ResponseFormat,
     SchedulePlan,
     StatusEnum,
     Step,
@@ -11,9 +19,17 @@ from domain.entities.task import (
 
 __all__ = [
     "Account",
+    "ApiCall",
+    "AssertionOperator",
+    "AssertionTarget",
+    "HttpMethod",
+    "HttpProtocol",
     "Model",
     "Organization",
     "Plan",
+    "PlanExecutionMode",
+    "ResponseAssertion",
+    "ResponseFormat",
     "Role",
     "SchedulePlan",
     "Session",

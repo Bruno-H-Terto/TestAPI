@@ -4,7 +4,12 @@ from uuid import UUID
 
 import pytest
 
-from domain.entities.task import StatusEnum, StepStatusEnum
+from domain.entities.task import (
+    AssertionTarget,
+    PlanExecutionMode,
+    StatusEnum,
+    StepStatusEnum,
+)
 from tests.factories import (
     AccountFactory,
     OrganizationFactory,
@@ -78,6 +83,26 @@ def test_task_keeps_status_and_ordered_steps():
 
     assert task.status is StatusEnum.processing
     assert task.steps == [first_step, second_step]
+
+
+def test_task_and_steps_keep_response_assertions():
+    step = StepFactory()
+    task = TaskFactory(steps=[step])
+
+    assert task.assertions
+    assert step.assertions
+    assert task.assertions[0].target is AssertionTarget.status_code
+    assert step.assertions[0].target is AssertionTarget.status_code
+
+
+def test_plan_groups_multiple_tasks_for_immediate_execution():
+    first_task = TaskFactory(name="first")
+    second_task = TaskFactory(name="second")
+    plan = PlanFactory(tasks=[first_task, second_task])
+
+    assert plan.execution_mode is PlanExecutionMode.immediate
+    assert plan.scheduled_at is None
+    assert plan.tasks == [first_task, second_task]
 
 
 def test_plan_author_is_a_user_entity():

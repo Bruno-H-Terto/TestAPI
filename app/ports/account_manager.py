@@ -1,10 +1,11 @@
 from typing import Protocol
 
-from domain import Account
+from domain import Account, Organization, User
 
 
 class AccountManager(Protocol):
-    account: Account
+    def create_account(self, account: Account) -> Account: ...
 
-    def __init__(self, account: Account):
-        self.account = account
+    def create_user(self, user: User) -> User: ...
+
+    def create_organization(self, organization: Organization) -> Organization: ...
