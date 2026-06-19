@@ -1,6 +1,5 @@
 import pytest
 
-
 pytestmark = [pytest.mark.integration, pytest.mark.slow]
 
 
@@ -35,7 +34,9 @@ def test_mongo_container_accepts_insert(mongo_url):
     try:
         collection = client.test_smoke.items
         result = collection.insert_one({"name": "smoke"})
-        assert collection.find_one({"_id": result.inserted_id})["name"] == "smoke"
+        document = collection.find_one({"_id": result.inserted_id})
+        assert document is not None
+        assert document["name"] == "smoke"
     finally:
         client.close()
 

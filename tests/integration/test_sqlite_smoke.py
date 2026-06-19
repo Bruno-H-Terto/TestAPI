@@ -1,7 +1,6 @@
 import pytest
 from sqlalchemy import text
 
-
 pytestmark = [pytest.mark.integration, pytest.mark.sqlite]
 
 

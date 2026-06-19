@@ -1,9 +1,11 @@
 from dataclasses import dataclass, field
-from uuid import UUID, uuid4
-from enum import IntEnum
-from domain.entities.profile import User
 from datetime import datetime
+from enum import IntEnum
+from uuid import UUID, uuid4
+
+from domain.entities.account import User
 from domain.entities.common import CommonFields
+
 
 class StatusEnum(IntEnum):
     enqueued = 0
@@ -12,9 +14,11 @@ class StatusEnum(IntEnum):
     processing = 15
     finished = 20
 
+
 class StepStatusEnum(IntEnum):
     success = 25
     failed = 30
+
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Step(CommonFields):
@@ -22,6 +26,7 @@ class Step(CommonFields):
     name: str
     effect: str
     status: StepStatusEnum
+
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Task(CommonFields):
@@ -31,6 +36,7 @@ class Task(CommonFields):
     steps: list[Step] = field(default_factory=list)
     uuid: UUID = field(default_factory=uuid4)
 
+
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Plan(CommonFields):
     uuid: UUID
@@ -38,6 +44,7 @@ class Plan(CommonFields):
     description: str
     author: User
     executed_at: datetime
+
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class SchedulePlan(CommonFields):

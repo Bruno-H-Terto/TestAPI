@@ -1,6 +1,7 @@
 import os
 from dataclasses import dataclass
 
+
 @dataclass(frozen=True, slots=True)
 class Settings:
     version: str = "0.1.0"

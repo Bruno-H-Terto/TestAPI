@@ -20,7 +20,7 @@ markers = [
     "postgres: tests that use PostgreSQL",
     "mongo: tests that use MongoDB",
     "kafka: tests that use Kafka",
-    "profile: tests used for runtime profiling",
+    "Account: tests used for runtime profiling",
     "memray: tests used for memory profiling",
     "slow: tests that are intentionally slower than the default feedback loop",
 ]
@@ -42,3 +42,37 @@ omit = [
 show_missing = true
 skip_covered = true
 fail_under = 0
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+exclude = [
+    ".git",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv",
+    "__pycache__",
+    "htmlcov",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = []
+
+[tool.pyright]
+include = ["adapters", "app", "config", "domain", "infra", "tests", "main.py"]
+exclude = [
+    "**/__pycache__",
+    ".git",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv",
+    "htmlcov",
+]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.14"
+typeCheckingMode = "basic"
+reportMissingTypeStubs = false
+reportPrivateImportUsage = false

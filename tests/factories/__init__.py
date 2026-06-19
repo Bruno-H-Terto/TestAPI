@@ -1,7 +1,7 @@
 from tests.factories.domain import (
+    AccountFactory,
     OrganizationFactory,
     PlanFactory,
-    ProfileFactory,
     RoleFactory,
     SessionFactory,
     StepFactory,
@@ -12,7 +12,7 @@ from tests.factories.domain import (
 __all__ = [
     "OrganizationFactory",
     "PlanFactory",
-    "ProfileFactory",
+    "AccountFactory",
     "RoleFactory",
     "SessionFactory",
     "StepFactory",

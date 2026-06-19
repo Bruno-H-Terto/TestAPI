@@ -1,12 +1,12 @@
 from typing import Protocol
-from domain import Profile
-from jwcrypto.jwt import JWT
+
+from domain import Account
+
 
 class SessionManager(Protocol):
-    def __init__(self, profile: Profile):
-        self.profile = profile
+    account: Account
 
-    def create(self) -> JWT: ...
+    def create(self) -> str: ...
 
     def destroy(self) -> None: ...
 

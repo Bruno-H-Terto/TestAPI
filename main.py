@@ -1,9 +1,12 @@
-from fastapi import FastAPI
-from config.settings import Settings
 from contextlib import asynccontextmanager
-from dataclasses import dataclass, field
+from dataclasses import dataclass
+
 import httpx
+from fastapi import FastAPI
 from redis.asyncio import Redis
+
+from config.settings import Settings
+
 
 @dataclass(frozen=True, slots=True)
 class Bootstrap:
@@ -31,5 +34,5 @@ app = FastAPI(
         "name": "Bruno Herculano",
         "email": "herculanoterto@gmail.com",
         "github": "github.com/Bruno-H-Terto",
-    }
+    },
 )

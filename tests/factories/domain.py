@@ -3,7 +3,7 @@ from uuid import uuid4
 
 import factory
 
-from domain.entities.profile import Organization, Profile, Role, Session, User
+from domain.entities.account import Account, Organization, Role, Session, User
 from domain.entities.task import Plan, StatusEnum, Step, StepStatusEnum, Task
 
 
@@ -24,13 +24,17 @@ class SessionFactory(factory.Factory):
     )
 
 
-class ProfileFactory(factory.Factory):
+class AccountFactory(factory.Factory):
     class Meta:
-        model = Profile
+        model = Account
 
     uuid = factory.LazyFunction(uuid4)
+    name = factory.Faker("name")
+    email = factory.Faker("email")
+    password = factory.Faker("password")
     bio = factory.Faker("sentence")
     roles = factory.LazyFunction(lambda: [RoleFactory()])
+    session = factory.SubFactory(SessionFactory)
 
 
 class UserFactory(factory.Factory):
@@ -38,10 +42,7 @@ class UserFactory(factory.Factory):
         model = User
 
     uuid = factory.LazyFunction(uuid4)
-    name = factory.Faker("name")
-    email = factory.Faker("email")
-    password = factory.Faker("password")
-    profile_id = factory.LazyFunction(uuid4)
+    account = factory.SubFactory(AccountFactory)
 
 
 class OrganizationFactory(factory.Factory):
@@ -49,11 +50,8 @@ class OrganizationFactory(factory.Factory):
         model = Organization
 
     uuid = factory.LazyFunction(uuid4)
-    name = factory.Faker("company")
-    email = factory.Faker("company_email")
-    password = factory.Faker("password")
-    code = factory.Sequence(lambda index: f"ORG-{index:04d}")
-    profile_id = factory.LazyFunction(uuid4)
+    organization_code = factory.Sequence(lambda index: f"ORG-{index:04d}")
+    account = factory.SubFactory(AccountFactory)
 
 
 class StepFactory(factory.Factory):
