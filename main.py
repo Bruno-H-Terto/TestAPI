@@ -3,11 +3,11 @@ from config.settings import Settings
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 import httpx
-from redis import Redis
+from redis.asyncio import Redis
 
 @dataclass(frozen=True, slots=True)
 class Bootstrap:
-    _settings: Settings = field(alias="settings")
+    _settings: Settings
 
     @asynccontextmanager
     async def lifespan(self, app: FastAPI):
@@ -21,7 +21,7 @@ class Bootstrap:
 
 
 config = Settings().load_env()
-bootstrap = Bootstrap(settings=config)
+bootstrap = Bootstrap(config)
 
 app = FastAPI(
     description="Test router for generic cases",

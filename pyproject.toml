@@ -1,0 +1,44 @@
+[tool.pytest.ini_options]
+addopts = [
+    "--strict-config",
+    "--strict-markers",
+    "-m",
+    "not slow",
+    "--cov=app",
+    "--cov=config",
+    "--cov=domain",
+    "--cov=infra",
+    "--cov-report=term-missing",
+]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "unit: fast tests without external services",
+    "integration: tests that use external services or testcontainers",
+    "sqlite: tests that use SQLite",
+    "redis: tests that use Redis",
+    "postgres: tests that use PostgreSQL",
+    "mongo: tests that use MongoDB",
+    "kafka: tests that use Kafka",
+    "profile: tests used for runtime profiling",
+    "memray: tests used for memory profiling",
+    "slow: tests that are intentionally slower than the default feedback loop",
+]
+env = [
+    "APP_ENV=test",
+    "VERSION=0.1.0-test",
+    "REDIS_URL=redis://localhost:6379/15",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["app", "config", "domain", "infra"]
+omit = [
+    "tests/*",
+    "*/__init__.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 0
